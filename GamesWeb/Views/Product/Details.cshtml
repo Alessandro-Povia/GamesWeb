@@ -1,0 +1,44 @@
+﻿@model GamesWeb.Models.Product
+
+<div class="container mt-5">
+    <div class="card shadow border-0 mt-4 p-4">
+        <div class="row">
+            <div class="col-12 col-md-5 mb-4 text-center">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" class="img-fluid rounded shadow" style="max-height: 400px; object-fit: contain;" alt="@Model.Title" />
+                }
+                else
+                {
+                    <img src="https://placehold.co/500x600/png" class="img-fluid rounded shadow" style="max-height: 400px;" alt="Placeholder" />
+                }
+            </div>
+
+            <div class="col-12 col-md-7">
+                <h1 class="text-primary text-uppercase font-weight-bold">@Model.Title</h1>
+                <hr />
+
+                <div class="mb-3">
+                    <h5 class="text-secondary">Rating: <span class="badge bg-warning text-dark">★ @Model.Rating</span></h5>
+                </div>
+
+                <div class="mb-4">
+                    <h4 class="text-dark">Prijs: <b>€@Model.Prijs</b></h4>
+                </div>
+
+                <div class="mb-4">
+                    <h5>Beschrijving:</h5>
+                    <p class="text-muted" style="white-space: pre-line;">@Model.Description</p>
+                </div>
+
+                <div class="row pt-3">
+                    <div class="col-6">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary form-control">
+                            Terug naar Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

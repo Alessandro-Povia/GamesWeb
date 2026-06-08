@@ -1,0 +1,64 @@
+﻿<!--model verwijst naar de klasse Category met alle propreties-->
+<!--Asp for = Dit label is voor deze proprety-->
+@model GamesWeb.Models.ViewModels.ProductVM;
+
+
+<form method="post" enctype="multipart/form-data" class="container mt-5">
+    <div class="border p-3 mt-4">
+        <div class="row pb-2">
+            <h2 class="text-primary">Create Product</h2>
+            <hr />
+        </div>
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Product.CategoryId" class="form-label"></label>
+            <select asp-for="Product.CategoryId" asp-items="@Model.CategoryList" class="form-select">
+                <option disabled selected>--Select Category--</option>
+            </select>
+            <span asp-validation-for="Product.CategoryId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <!--De input van de gebruiker = de proprety Name in de klasse / model Category-->
+            <label asp-for="Product.Title"></label>
+            <input asp-for="Product.Title" class="form-control" />
+            <span asp-validation-for="Product.Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <!--De input van de gebruiker = de proprety Name in de klasse / model Category-->
+            <label asp-for="Product.Prijs"></label>
+            <input asp-for="Product.Prijs" class="form-control" />
+            <span asp-validation-for="Product.Prijs" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <!--De input van de gebruiker = de proprety Name in de klasse / model Category-->
+            <label asp-for="Product.Rating"></label>
+            <input asp-for="Product.Rating" class="form-control" />
+            <span asp-validation-for="Product.Rating" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <!--De input van de gebruiker = de proprety Name in de klasse / model Category-->
+            <label asp-for="Product.Description"></label>
+            <input asp-for="Product.Description" class="form-control" />
+            <span asp-validation-for="Product.Description" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Product.ImageUrl" class="form-label"></label>
+            <input type="file" name="file" class="form-control" />
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <button type="submit" class="btn btn-primary form-control">
+                    Create
+                </button>
+            </div>
+            <div class="col-6">
+                <a asp-controller="Product" asp-action="Index"
+                   class="btn btn-secondary btn-outline-secondary form-control">
+                    Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</form>
